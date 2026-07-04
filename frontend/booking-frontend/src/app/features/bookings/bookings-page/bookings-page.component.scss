@@ -1,0 +1,46 @@
+.bookings-page {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.bookings-sidebar {
+  position: sticky;
+  top: 24px;
+}
+
+.bookings-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.resource-picker {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+    white-space: nowrap;
+  }
+
+  .input {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 860px) {
+  .bookings-page {
+    grid-template-columns: 1fr;
+  }
+
+  .bookings-sidebar {
+    position: static;
+  }
+}

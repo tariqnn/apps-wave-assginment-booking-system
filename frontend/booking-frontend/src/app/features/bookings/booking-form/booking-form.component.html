@@ -1,0 +1,66 @@
+<form class="card booking-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <h2>New booking</h2>
+    <p class="form-subtitle">Reserve a resource for a window of time.</p>
+  </div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="resourceId">Resource ID</label>
+      <input
+        id="resourceId"
+        class="input"
+        formControlName="resourceId"
+        placeholder="room-204"
+        [class.input--invalid]="f.resourceId.invalid && f.resourceId.touched"
+      />
+      @if (f.resourceId.invalid && f.resourceId.touched) {
+        <span class="field-error">Resource ID is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="userId">User ID</label>
+      <input
+        id="userId"
+        class="input"
+        formControlName="userId"
+        placeholder="jane.doe"
+        [class.input--invalid]="f.userId.invalid && f.userId.touched"
+      />
+      @if (f.userId.invalid && f.userId.touched) {
+        <span class="field-error">User ID is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="startLocal">Start</label>
+      <input
+        id="startLocal"
+        type="datetime-local"
+        class="input"
+        formControlName="startLocal"
+        [class.input--invalid]="f.startLocal.invalid && f.startLocal.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label for="endLocal">End</label>
+      <input
+        id="endLocal"
+        type="datetime-local"
+        class="input"
+        formControlName="endLocal"
+        [class.input--invalid]="f.endLocal.invalid && f.endLocal.touched"
+      />
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn--primary" [disabled]="submitting">
+    @if (submitting) {
+      Creating…
+    } @else {
+      Create booking
+    }
+  </button>
+</form>

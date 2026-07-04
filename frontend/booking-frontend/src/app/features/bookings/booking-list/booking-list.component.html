@@ -1,0 +1,101 @@
+<section class="card booking-list">
+  <header class="list-header">
+    <h2>Bookings</h2>
+    <p class="list-subtitle">
+      @if (resourceId) {
+        Showing bookings for <strong>{{ resourceId }}</strong>
+      } @else {
+        Enter a resource ID above to see its bookings.
+      }
+    </p>
+  </header>
+
+  @if (resourceId) {
+    <div class="filters">
+      <div class="field">
+        <label for="fromDate">From</label>
+        <input id="fromDate" type="datetime-local" class="input" [(ngModel)]="fromDate" />
+      </div>
+      <div class="field">
+        <label for="toDate">To</label>
+        <input id="toDate" type="datetime-local" class="input" [(ngModel)]="toDate" />
+      </div>
+      <label class="checkbox-field">
+        <input type="checkbox" [(ngModel)]="includeCancelled" />
+        Show cancelled
+      </label>
+      <div class="filter-actions">
+        <button type="button" class="btn btn--ghost" (click)="clearFilters()">Clear</button>
+        <button type="button" class="btn btn--primary" (click)="applyFilters()">Apply</button>
+      </div>
+    </div>
+
+    @if (loading()) {
+      <div class="state-message">Loading bookings…</div>
+    } @else if (errorMessage()) {
+      <div class="state-message state-message--error">
+        <span>{{ errorMessage() }}</span>
+        <button type="button" class="btn btn--ghost" (click)="load()">Retry</button>
+      </div>
+    } @else if (bookings().length === 0) {
+      <div class="state-message">No bookings found for this resource and filter.</div>
+    } @else {
+      <div class="table-scroll">
+        <table class="booking-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Start (UTC)</th>
+              <th>End (UTC)</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (booking of bookings(); track booking.id) {
+              <tr>
+                <td>{{ booking.userId }}</td>
+                <td class="mono">{{ booking.startUtc | date: 'MMM d, y, h:mm a' : 'UTC' }}</td>
+                <td class="mono">{{ booking.endUtc | date: 'MMM d, y, h:mm a' : 'UTC' }}</td>
+                <td><app-status-badge [status]="booking.status" /></td>
+                <td class="actions-cell">
+                  @if (booking.status === 'Confirmed') {
+                    <button type="button" class="btn btn--danger-ghost" (click)="requestCancel(booking.id)">
+                      Cancel
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <button type="button" class="btn btn--ghost" [disabled]="page <= 1" (click)="goToPage(page - 1)">
+            Previous
+          </button>
+          <span>Page {{ page }} of {{ totalPages }}</span>
+          <button
+            type="button"
+            class="btn btn--ghost"
+            [disabled]="page >= totalPages"
+            (click)="goToPage(page + 1)"
+          >
+            Next
+          </button>
+        </div>
+      }
+    }
+  }
+</section>
+
+<app-confirm-dialog
+  [open]="pendingCancelId() !== null"
+  title="Cancel this booking?"
+  message="It will be marked as cancelled and the slot freed up for others to book."
+  confirmLabel="Cancel booking"
+  (confirmed)="confirmCancel()"
+  (cancelled)="dismissCancel()"
+/>

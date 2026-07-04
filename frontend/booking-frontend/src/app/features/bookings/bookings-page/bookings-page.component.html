@@ -1,0 +1,20 @@
+<div class="bookings-page">
+  <aside class="bookings-sidebar">
+    <app-booking-form (created)="onBookingCreated($event)" />
+  </aside>
+
+  <div class="bookings-main">
+    <div class="card resource-picker">
+      <label for="viewResourceId">View bookings for resource</label>
+      <input
+        id="viewResourceId"
+        class="input"
+        placeholder="room-204"
+        [value]="viewedResourceId()"
+        (input)="onResourceIdInput($event)"
+      />
+    </div>
+
+    <app-booking-list [resourceId]="viewedResourceId()" [refreshToken]="refreshToken()" />
+  </div>
+</div>

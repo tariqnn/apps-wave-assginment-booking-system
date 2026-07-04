@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / Angular (frontend/booking-frontend has its own .gitignore too)
+node_modules/
+dist/
+.angular/
+
+# Logs
+*.log
+
+# PDFs — assignment brief and personal notes are not part of the deliverable
+*.pdf
