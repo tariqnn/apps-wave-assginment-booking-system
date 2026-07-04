@@ -21,7 +21,7 @@
         <input id="toDate" type="datetime-local" class="input" [(ngModel)]="toDate" />
       </div>
       <label class="checkbox-field">
-        <input type="checkbox" [(ngModel)]="includeCancelled" />
+        <input type="checkbox" [(ngModel)]="includeCancelled" (ngModelChange)="applyFilters()" />
         Show cancelled
       </label>
       <div class="filter-actions">
